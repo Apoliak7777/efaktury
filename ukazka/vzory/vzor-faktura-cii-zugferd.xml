@@ -77,8 +77,9 @@
       <ram:BuyerReference>OBJ-2026-4471</ram:BuyerReference>
       <ram:SellerTradeParty>
         <ram:Name>Horáreň Digital s.r.o.</ram:Name>
+        <ram:Description>Zapísaná v OR OS Žilina, oddiel Sro, vložka 81234/L</ram:Description>
         <ram:SpecifiedLegalOrganization>
-          <ram:ID>54120781</ram:ID>
+          <ram:ID schemeID="0158">54120781</ram:ID>
         </ram:SpecifiedLegalOrganization>
         <ram:PostalTradeAddress>
           <ram:PostcodeCode>010 01</ram:PostcodeCode>
@@ -96,7 +97,7 @@
       <ram:BuyerTradeParty>
         <ram:Name>Pekáreň Pod Hradom s.r.o.</ram:Name>
         <ram:SpecifiedLegalOrganization>
-          <ram:ID>51987309</ram:ID>
+          <ram:ID schemeID="0158">51987309</ram:ID>
         </ram:SpecifiedLegalOrganization>
         <ram:PostalTradeAddress>
           <ram:PostcodeCode>911 01</ram:PostcodeCode>

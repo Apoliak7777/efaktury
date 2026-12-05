@@ -31,7 +31,7 @@
       </cac:PartyTaxScheme>
       <cac:PartyLegalEntity>
         <cbc:RegistrationName>Horáreň Digital s.r.o.</cbc:RegistrationName>
-        <cbc:CompanyID>54120781</cbc:CompanyID>
+        <cbc:CompanyID schemeID="0158">54120781</cbc:CompanyID>
         <cbc:CompanyLegalForm>Zapísaná v OR OS Žilina, oddiel Sro, vložka 81234/L</cbc:CompanyLegalForm>
       </cac:PartyLegalEntity>
       <cac:Contact>
@@ -60,7 +60,7 @@
       </cac:PartyTaxScheme>
       <cac:PartyLegalEntity>
         <cbc:RegistrationName>Pekáreň Pod Hradom s.r.o.</cbc:RegistrationName>
-        <cbc:CompanyID>51987309</cbc:CompanyID>
+        <cbc:CompanyID schemeID="0158">51987309</cbc:CompanyID>
       </cac:PartyLegalEntity>
       <cac:Contact>
         <cbc:Name>Ján Horváth</cbc:Name>
