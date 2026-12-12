@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ako otvoriť XML faktúru a prečítať ju | Apoliak</title>
+  <meta name="description" content="E-faktúra príde ako XML a po dvojkliku vidno len kód. Ako ju otvoriť ako normálnu faktúru a kde v súbore nájdete sumu, IBAN, splatnosť a variabilný symbol.">
+  <meta name="theme-color" content="#fbfaf7">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://apoliak.eu/navody/ako-otvorit-e-fakturu-xml/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="sk_SK">
+  <meta property="og:site_name" content="Apoliak e-faktúry">
+  <meta property="og:title" content="Ako otvoriť XML faktúru a prečítať ju">
+  <meta property="og:description" content="E-faktúra príde ako XML a po dvojkliku vidno len kód. Ako ju otvoriť ako normálnu faktúru a kde v súbore nájdete sumu, IBAN, splatnosť a variabilný symbol.">
+  <meta property="og:url" content="https://apoliak.eu/navody/ako-otvorit-e-fakturu-xml/">
+  <meta property="og:image" content="https://apoliak.eu/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Ako otvoriť XML faktúru a prečítať ju",
+      "description": "E-faktúra príde ako XML a po dvojkliku vidno len kód. Ako ju otvoriť ako normálnu faktúru a kde v súbore nájdete sumu, IBAN, splatnosť a variabilný symbol.",
+      "inLanguage": "sk-SK",
+      "url": "https://apoliak.eu/navody/ako-otvorit-e-fakturu-xml/",
+      "dateModified": "2026-12-12",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Apoliak",
+        "email": "faktury@apoliak.sk",
+        "telephone": "+421902464022",
+        "logo": "https://apoliak.eu/assets/img/logo-512.png"
+      },
+      "datePublished": "2026-12-12",
+      "mainEntityOfPage": "https://apoliak.eu/navody/ako-otvorit-e-fakturu-xml/",
+      "image": "https://apoliak.eu/assets/img/og-image.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Apoliak",
+        "url": "https://apoliak.eu/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Úvod",
+          "item": "https://apoliak.eu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Návody",
+          "item": "https://apoliak.eu/navody/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Ako otvoriť e-faktúru v XML",
+          "item": "https://apoliak.eu/navody/ako-otvorit-e-fakturu-xml/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4l9 16H3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.2v.3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7.5l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 005.1 5.1l1.3-2 4 1.5v3a2 2 0 01-2.2 2A16.5 16.5 0 014.6 5.7a2 2 0 012-2.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+  <a class="skip-link" href="#obsah">Preskočiť na obsah</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="/" aria-label="Apoliak e-faktúry – úvod"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#2450a6"/><path d="M13 9.5h10l5 5v16a1.5 1.5 0 01-1.5 1.5h-13.5a1.5 1.5 0 01-1.5-1.5v-19.5a1.5 1.5 0 011.5-1.5z" fill="#fff"/><path d="M23 9.5v5h5" fill="none" stroke="#c9d6f3" stroke-width="1.6"/><path d="M15.5 22.5l3 3 6-6.5" fill="none" stroke="#2450a6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Apoliak <span class="logo-tag">e-faktúry</span></a>
+      <nav class="nav" aria-label="Hlavné menu"><a href="/#ako">Ako to funguje</a><a href="/#pre-koho">Pre koho</a><a href="/#ukazka">Ukážka</a><a href="/#cennik">Cena</a><a href="/#otazky">Otázky</a><a href="/navody/">Návody</a></nav>
+      <a class="btn btn--small" href="/#kontakt">Kontakt</a>
+    </div>
+  </header>
+  <main id="obsah" class="navod">
+    <div class="wrap navod-inner">
+<nav class="omrvinky" aria-label="Omrvinky"><a href="/">Úvod</a> / <a href="/navody/">Návody</a> / <span aria-current="page">Ako otvoriť <span class="nb">e-faktúru</span> v&nbsp;XML</span></nav>
+<h1>Ako otvoriť <span class="nb">e-faktúru</span> v&nbsp;XML a&nbsp;prečítať ju</h1>
+<p class="lead"><span class="nb">E-faktúra</span> príde ako súbor s&nbsp;príponou .xml a&nbsp;po dvojkliku sa namiesto faktúry ukáže kód. Prečítate ju v&nbsp;prehliadači <span class="nb">e-faktúr</span>, v&nbsp;aplikácii digitálneho poštára alebo v&nbsp;účtovnom programe. Prvá možnosť funguje hneď a&nbsp;bez registrácie.</p>
+<p class="overene"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Overené 12.&nbsp;12.&nbsp;2026 na vzorovej <span class="nb">e-faktúre</span>, v&nbsp;zákone o&nbsp;DPH a&nbsp;v&nbsp;dokumentoch finančnej správy. <a href="#zdroje">Zdroje</a></span></p>
+<nav class="obsah-navodu" aria-label="Obsah návodu"><ul><li><a href="#prehliadac">V&nbsp;prehliadači <span class="nb">e-faktúr</span></a></li><li><a href="#postar-program">V&nbsp;aplikácii poštára alebo v&nbsp;účtovnom programe</a></li><li><a href="#suma-a-iban">Keď potrebujete len sumu a&nbsp;IBAN</a></li><li><a href="#excel">V&nbsp;Exceli</a></li><li><a href="#financna-sprava">XML od finančnej správy sa otvára inak</a></li><li><a href="#ulozit">XML si uložte, aj keď máte PDF</a></li><li><a href="#e-mailom">Keď XML príde <span class="nb">e-mailom</span></a></li></ul></nav>
+
+<h2 id="prehliadac">V&nbsp;prehliadači <span class="nb">e-faktúr</span></h2>
+<p>Hodí sa vtedy, keď máte v&nbsp;ruke len súbor. Stiahli ste ho od poštára, prišiel <span class="nb">e-mailom</span> alebo vám ho poslal klient.</p>
+<ol>
+<li><b>Uložte si súbor do počítača.</b> Dvojklikom ho neotvárajte, uvideli by ste len kód.</li>
+<li><b>Otvorte <a href="/ukazka/">ukážku Revízora</a>.</b> Je to stránka v&nbsp;internetovom prehliadači, neregistrujete sa a&nbsp;nič neinštalujete.</li>
+<li><b>Pretiahnite súbor do poľa „Pretiahnite sem <span class="nb">e-faktúru</span>“.</b> Alebo naň kliknite a&nbsp;súbor vyberte.</li>
+<li><b>Prečítajte si faktúru.</b> Uvidíte dodávateľa, odberateľa, položky, DPH, splatnosť, IBAN a&nbsp;sumu na úhradu. Pri faktúre je aj výsledok kontroly.</li>
+</ol>
+<figure class="snimka"><picture><source media="(max-width: 620px)" srcset="/assets/img/navody/xml-v-revizore-mobil.png" width="976" height="1197"><img src="/assets/img/navody/xml-v-revizore.png" width="1560" height="1265" alt="Vzorová e-faktúra otvorená v ukážke Revízora: výsledok kontroly, dodávateľ, odberateľ, dátumy a položky" loading="lazy" decoding="async"></picture><figcaption>Vzorová faktúra v&nbsp;ukážke Revízora. Z&nbsp;toho istého súboru sú príklady v&nbsp;tabuľke nižšie.</figcaption></figure>
+<p>Súbor spracuje váš prehliadač a&nbsp;nikam sa neodosiela. Ak žiadnu <span class="nb">e-faktúru</span> ešte nemáte, skúste si to na <a href="/ukazka/vzory/vzor-faktura-platna.xml" download>vzorovej faktúre (XML, 9 kB)</a>. Ďalšie prehliadače a&nbsp;prevod XML do PDF sú na projektovej stránke <a href="https://www.info-efaktura.sk/" rel="noopener">info-efaktura.sk</a>.</p>
+
+<h2 id="postar-program">V&nbsp;aplikácii poštára alebo v&nbsp;účtovnom programe</h2>
+<p>Keď vám faktúry chodia cez digitálneho poštára, pozrite sa najprv tam. Finančná správa počíta s&nbsp;tým, že faktúru uvidíte čitateľne v&nbsp;jeho aplikácii alebo v&nbsp;programe, v&nbsp;ktorom účtujete (manuál z&nbsp;26.&nbsp;8.&nbsp;2026). Ako ju ukáže a&nbsp;či si viete stiahnuť aj pôvodné XML, sa medzi poštármi líši. Overte si to skôr, ako si niektorého <a href="/navody/ako-si-vybrat-digitalneho-postara/">vyberiete</a>.</p>
+<p>Dodávateľa účtovného programu sa opýtajte, či vie prijatú <span class="nb">e-faktúru</span> načítať. Do účtovníctva sa potom dostane bez prepisovania.</p>
+
+<h2 id="suma-a-iban">Keď potrebujete len sumu a&nbsp;IBAN</h2>
+<p>XML je obyčajný text. Ak treba zaplatiť hneď a&nbsp;nemáte nič iné, kliknite na súbor pravým tlačidlom, zvoľte Otvoriť v&nbsp;programe a&nbsp;Poznámkový blok. Na Macu je to Otvoriť v&nbsp;aplikácii a&nbsp;TextEdit. Potom stlačte Ctrl + F, na Macu Cmd + F, a&nbsp;hľadajte slová z&nbsp;druhého stĺpca. Platí vždy prvý výskyt.</p>
+<div class="table-scroll"><table class="legal-table">
+<thead><tr><th scope="col">Čo potrebujete</th><th scope="col">Hľadajte</th><th scope="col">Vo vzorovej faktúre</th></tr></thead>
+<tbody>
+<tr><td data-label="Čo potrebujete"><div>Číslo faktúry</div></td><td data-label="Hľadajte"><div><code>cbc:ID</code></div></td><td data-label="Vo vzorovej faktúre"><div><code>2026090042</code></div></td></tr>
+<tr><td data-label="Čo potrebujete"><div>Kto ju poslal</div></td><td data-label="Hľadajte"><div><code>Registration<wbr>Name</code></div></td><td data-label="Vo vzorovej faktúre"><div><code>Horáreň Digital s.r.o.</code></div></td></tr>
+<tr><td data-label="Čo potrebujete"><div>Dátum vyhotovenia</div></td><td data-label="Hľadajte"><div><code>Issue<wbr>Date</code></div></td><td data-label="Vo vzorovej faktúre"><div><code>2026-09-24</code></div></td></tr>
+<tr><td data-label="Čo potrebujete"><div>Splatnosť</div></td><td data-label="Hľadajte"><div><code>Due<wbr>Date</code></div></td><td data-label="Vo vzorovej faktúre"><div><code>2026-10-08</code></div></td></tr>
+<tr><td data-label="Čo potrebujete"><div>Suma na úhradu</div></td><td data-label="Hľadajte"><div><code>Payable<wbr>Amount</code></div></td><td data-label="Vo vzorovej faktúre"><div><code>2593.34</code></div></td></tr>
+<tr><td data-label="Čo potrebujete"><div>IBAN</div></td><td data-label="Hľadajte"><div><code>Payee<wbr>Financial<wbr>Account</code>, účet je hneď za ním</div></td><td data-label="Vo vzorovej faktúre"><div><code>SK68<wbr>1100<wbr>0000<wbr>0026<wbr>2987<wbr>1234</code></div></td></tr>
+<tr><td data-label="Čo potrebujete"><div>Variabilný symbol</div></td><td data-label="Hľadajte"><div><code>Payment<wbr>ID</code></div></td><td data-label="Vo vzorovej faktúre"><div><code>2026090042</code></div></td></tr>
+</tbody></table></div>
+<p>Dátum je v&nbsp;poradí rok, mesiac, deň a&nbsp;v&nbsp;sume je namiesto čiarky bodka. Tabuľka platí pre formát UBL, ktorý používa sieť Peppol. Vo formáte CII, napríklad v&nbsp;nemeckom ZUGFeRD, hľadajte sumu ako <code>Due<wbr>Payable<wbr>Amount</code> a&nbsp;účet ako <code>IBANID</code>.</p>
+<p>Pozrite aj začiatok súboru. Ak je v&nbsp;ňom <code>Credit<wbr>Note</code> namiesto <code>Invoice</code>, je to dobropis. Má tiež sumu aj IBAN, nič z&nbsp;neho však neplatíte.</p>
+
+<h2 id="excel">V&nbsp;Exceli</h2>
+<p>Excel vie XML otvoriť ako tabuľku, faktúra sa však rozpadne do veľkého množstva stĺpcov a&nbsp;zle sa v&nbsp;nich hľadá. Na jednu faktúru použite radšej prehliadač <span class="nb">e-faktúr</span>.</p>
+
+<h2 id="financna-sprava">XML od finančnej správy sa otvára inak</h2>
+<p>Súbor, ktorý ste si uložili na portáli finančnej správy, napríklad rozpísané daňové priznanie, nie je faktúra a&nbsp;prehliadač <span class="nb">e-faktúr</span> ho neukáže. Otvoríte ho v&nbsp;tlačive, z&nbsp;ktorého je. Na portáli si v&nbsp;katalógu formulárov otvorte to isté tlačivo a&nbsp;kliknite na Načítať zo súboru, v&nbsp;niektorých tlačivách Načítaj. Formulár sa pri tom najprv vymaže, preto to urobte skôr, ako doň niečo napíšete.</p>
+
+<h2 id="ulozit">XML si uložte, aj keď máte PDF</h2>
+<p>Záväzný je obsah XML, nie jeho zobrazenie (finančná správa, časť II, príklad&nbsp;č.&nbsp;16). Platiteľ&nbsp;DPH musí <span class="nb">e-faktúru</span> uchovávať v&nbsp;XML desať rokov od konca roka, ktorého sa týka (§&nbsp;85o ods.&nbsp;15 zákona o&nbsp;DPH, príklad&nbsp;č.&nbsp;94). Kto nie je platiteľ, ale vedie účtovníctvo, uchováva účtovné doklady tiež desať rokov (§&nbsp;35 ods.&nbsp;3 zákona o&nbsp;účtovníctve).</p>
+<p>Digitálny poštár faktúry archivovať nemusí (časť II, príklad&nbsp;č.&nbsp;18) a&nbsp;v&nbsp;niektorých bezplatných schránkach ich vidno len 90 alebo 120&nbsp;dní. Ukladajte si ich preto k&nbsp;sebe, napríklad do priečinka za každý mesiac.</p>
+
+<h2 id="e-mailom">Keď XML príde <span class="nb">e-mailom</span></h2>
+<p>Od 1.&nbsp;januára&nbsp;2027 chodia <span class="nb">e-faktúry</span> cez digitálneho poštára. Iným spôsobom, napríklad <span class="nb">e-mailom</span>, ju dodávateľ smie poslať len s&nbsp;vaším súhlasom (§&nbsp;85o ods.&nbsp;2 zákona o&nbsp;DPH). Za súhlas sa berie aj to, že takú faktúru prijmete a&nbsp;zaplatíte (časť II, príklad&nbsp;č.&nbsp;44). Ak ich chcete dostávať cez poštára, napíšte dodávateľovi svoje DIČ.</p>
+<p>Pri súbore z&nbsp;<span class="nb">e-mailu</span> si pred platbou overte, či IBAN naozaj patrí dodávateľovi. Ako na to, je v&nbsp;návode <a href="/navody/kontrola-prijatej-e-faktury/">Čo skontrolovať, kým faktúru zaplatíte</a>.</p>
+
+<aside class="ponuka-navod" aria-labelledby="ponuka-nadpis">
+<h2 id="ponuka-nadpis">Keď XML chodia pravidelne</h2>
+<p>Ukážka faktúru zobrazí, stiahnuť ani vytlačiť ju nevie. Plná verzia Revízora ju vytlačí, uloží do PDF, pridá QR kód na platbu a&nbsp;otvorí naraz faktúry za celý mesiac. Beží vo vašom počítači bez internetu.</p>
+<p>Pre firmu stojí <b>49&nbsp;€ na rok</b>, pre účtovnú kanceláriu <b>149&nbsp;€ na rok</b>. Ceny sú konečné, nie sme platiteľmi&nbsp;DPH.</p>
+<p class="cta-row"><a class="btn" href="/ukazka/">Otvoriť ukážku</a> <a class="btn btn--ghost" href="/#cennik">Cena a&nbsp;objednávka</a></p>
+<p class="small">Otázky k&nbsp;návodu aj k&nbsp;Revízorovi: <a href="mailto:faktury@apoliak.sk?subject=Otvorenie%20e-fakt%C3%BAry%20v%20XML%20%E2%80%93%20ot%C3%A1zka%20z%20n%C3%A1vodu">faktury@apoliak.sk</a>, <a href="tel:+421902464022">0902&nbsp;464&nbsp;022</a>.</p>
+</aside>
+
+<section class="zdroje" id="zdroje" aria-labelledby="zdroje-nadpis">
+<h2 id="zdroje-nadpis">Zdroje</h2>
+<ol>
+<li>Finančná správa: <a href="https://www.financnasprava.sk/_img/pfsedit/Dokumenty_PFS/Zverejnovanie_dok/Aktualne/DPH/2026/2026.11.20_009_DPH_2026_IM_FAQ_eFakt.pdf" rel="noopener">Najčastejšie otázky a&nbsp;odpovede k&nbsp;eFaktúre</a> (9/DPH/2025/IM, 20.&nbsp;11.&nbsp;2026). Príklady bez označenia sú z&nbsp;časti I.</li>
+<li>Finančná správa: <a href="https://www.financnasprava.sk/_img/pfsedit/Dokumenty_PFS/Podnikatelia/Dan_z_pridanej_hodnoty/efaktura/2026/2026.08.26_manual_efakturacia.pdf" rel="noopener">manuál krok za krokom</a> (26.&nbsp;8.&nbsp;2026).</li>
+<li>Zákon č.&nbsp;222/2004 Z.&nbsp;z. o&nbsp;dani z&nbsp;pridanej hodnoty, <a href="https://static.slov-lex.sk/static/SK/ZZ/2004/222/20270101.html" rel="noopener">znenie od 1.&nbsp;1.&nbsp;2027</a>: §&nbsp;85o ods.&nbsp;2 a&nbsp;15. Zákon č.&nbsp;431/2002 Z.&nbsp;z. o&nbsp;účtovníctve, <a href="https://static.slov-lex.sk/static/SK/ZZ/2002/431/20270101.html" rel="noopener">znenie od 1.&nbsp;1.&nbsp;2027</a>: §&nbsp;35 ods.&nbsp;3.</li>
+<li>Názvy prvkov v&nbsp;XML: <a href="https://docs.peppol.eu/poacc/billing/3.0/syntax/ubl-invoice/tree/" rel="noopener">dokumentácia Peppol BIS Billing 3.0</a> (po anglicky).</li>
+</ol>
+</section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p>© <span data-year>2026</span> Apoliak</p>
+        <p><a href="mailto:faktury@apoliak.sk">faktury@apoliak.sk</a> · <a href="tel:+421902464022">0902 464 022</a></p>
+        <p><a href="/navody/">Návody k&nbsp;<span class="nb">e-faktúram</span></a></p>
+        <p><a href="/udaje-o-podnikatelovi.html">Údaje o podnikateľovi</a> · <a href="/obchodne-podmienky.html">Obchodné podmienky</a> · <a href="/ochrana-osobnych-udajov.html">Ochrana osobných údajov</a></p>
+        <p>Revízor nie je poskytovateľ doručovacej služby (digitálny poštár) a&nbsp;nie je prepojený s&nbsp;finančnou správou.</p>
+      </div>
+      <div class="footer-more">
+        <p><strong>Ďalšie služby Apoliak</strong></p>
+        <ul><li><a href="https://mapy.apoliak.sk/">Profil na Google Mapách</a></li><li><a href="https://3d.apoliak.sk/">3D tlač na zákazku</a></li><li><a href="https://apoliak.online/">Weby pre firmy</a></li></ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

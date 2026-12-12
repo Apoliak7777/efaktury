@@ -243,3 +243,66 @@ strong { color: var(--ink); }
 @media print {
   .site-header .btn, .skip-link, .cta-row { display: none; }
 }
+
+/* ============================================================
+   Návody (stránky /navody/…). Postav.py ich pridá za style.css
+   len na webe, ktorý má návody zapnuté.
+   ============================================================ */
+.navod { padding: 34px 0 76px; overflow-wrap: break-word; }
+.navod-inner { max-width: 828px; }
+.omrvinky { margin-bottom: 22px; color: var(--muted); font-size: .92rem; }
+.omrvinky a { color: var(--muted); }
+.navod h1 { font-size: clamp(1.85rem, 4.6vw, 2.8rem); line-height: 1.1; text-wrap: balance; }
+.navod .lead { max-width: none; }
+.navod h2 { margin-top: 1.9em; font-size: clamp(1.35rem, 2.8vw, 1.7rem); text-wrap: balance; }
+.navod b { color: var(--ink); }
+.navod ol, .navod ul { padding-left: 1.35em; }
+.navod li { margin-bottom: .55em; }
+.navod ol > li::marker { color: var(--accent-ink); font-weight: 700; font-variant-numeric: normal; }
+.navod code { font: .88em/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--ink); overflow-wrap: anywhere; }
+.navod .table-scroll { margin: 18px 0 14px; }
+
+.overene { display: flex; gap: 9px; margin: 20px 0; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--muted); font-size: .93rem; }
+.overene .icon { color: var(--ok); margin-top: .2em; }
+.stav-novely { padding: 14px 18px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--white); font-size: .97rem; }
+.navod .obsah-navodu ul { columns: 2; column-gap: 32px; margin: 0; padding: 0; list-style: none; }
+.navod .obsah-navodu li { margin: 0; padding: 4px 0; break-inside: avoid; }
+
+.snimka { margin: 22px 0; }
+.snimka img { width: 100%; height: auto; border: 1px solid var(--line-2); border-radius: 10px; }
+.snimka figcaption { margin-top: 8px; color: var(--muted); font-size: .92rem; }
+.mail-vzor { margin: 14px 0; padding: 20px 24px 8px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--white); }
+
+.ponuka-navod { margin: 52px 0 0; padding: 26px 28px 14px; border: 1px solid var(--line-2); border-radius: 18px; background: var(--white); }
+.ponuka-navod h2 { margin-top: 0; font-size: 1.4rem; }
+.ponuka-navod .cta-row { margin: 20px 0 16px; }
+.zdroje { margin-top: 44px; color: var(--muted); font-size: .92rem; }
+.zdroje h2 { font-size: 1.15rem; }
+
+.navod .navody-zoznam { margin: 30px 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.navod .navody-zoznam li { margin: 0; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.navody-zoznam h2 { margin: 0 0 .35em; font-size: 1.3rem; }
+.navody-zoznam p { margin: 0 0 .35em; }
+
+/* odkazy na návody na úvode, pod kartami „Čo sa 1. januára zmení“ */
+.navody-uvod { margin-top: 32px; }
+.navody-uvod ul { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 0; padding: 0; list-style: none; }
+.navody-uvod a { display: inline-block; padding: 5px 0; }
+
+@media (max-width: 620px) {
+  .navod { padding: 24px 0 56px; }
+  .navod .obsah-navodu ul { columns: 1; }
+  .navod .obsah-navodu li { padding: 6px 0; }
+  /* riadok tabuľky na telefóne: prvá bunka ako nadpis, ostatné „popis – hodnota“ v jednom riadku */
+  .navod .legal-table tr { padding: 12px 14px 10px; }
+  .navod .legal-table td { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 10px; padding: 3px 0; border: 0; }
+  .navod .legal-table td::before { font-size: .95em; font-weight: 400; color: var(--muted); }
+  .navod .legal-table td:first-child { display: block; padding: 0 0 4px; font-size: 1rem; font-weight: 600; color: var(--ink); }
+  .navod .legal-table td:first-child::before { content: none; }
+  .ponuka-navod { padding: 22px 18px 10px; }
+  .navody-uvod ul { display: block; }
+  .navody-uvod a { padding: 8px 0; }
+}
+@media print {
+  .omrvinky, .obsah-navodu, .ponuka-navod { display: none; }
+}
